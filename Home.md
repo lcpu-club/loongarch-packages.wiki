@@ -1,7 +1,7 @@
 Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 
-* [（可选）在 x86 下参与开发构建的环境配置](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
-* [Loong Arch Linux 移植工作流程](https://wszqkzqk.github.io/2024/08/12/loong-tools-design/)
+* [（可选）在 x86 下参与开发构建的环境配置](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%9C%A8x86%E8%AE%BE%E5%A4%87%E4%B8%8A%E8%B7%A8%E6%9E%B6%E6%9E%84%E6%9E%84%E5%BB%BA%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85)
+* [Loong Arch Linux 移植工作流程](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B-%E2%80%90-Loong-Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85%E5%BC%80%E5%8F%91%E8%80%85%E7%BB%B4%E6%8A%A4%E5%B7%A5%E5%85%B7%E8%AE%BE%E8%AE%A1)
 
 ## 负责人 / Maintainers
 - [Pluto](https://github.com/setarcos): 项目负责人，北京大学学生 Linux 俱乐部指导教师
@@ -11,9 +11,11 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 
 如果你是第一次贡献这个项目，可以首先阅读：
 
-* [Loong Arch Linux 移植工作流程](https://wszqkzqk.github.io/2024/08/12/loong-tools-design/)
-* [Loong Arch Linux 移植技巧](https://wszqkzqk.github.io/2024/08/22/loongarchlinux-port-tips/)
 * [开始项目贡献和社区交流前必要学习的概念](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%BC%80%E5%A7%8B%E9%A1%B9%E7%9B%AE%E8%B4%A1%E7%8C%AE%E5%92%8C%E7%A4%BE%E5%8C%BA%E4%BA%A4%E6%B5%81%E5%89%8D%E5%BF%85%E8%A6%81%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%A6%82%E5%BF%B5)
+* [Loong Arch Linux 移植工作流程](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B-%E2%80%90-Loong-Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85%E5%BC%80%E5%8F%91%E8%80%85%E7%BB%B4%E6%8A%A4%E5%B7%A5%E5%85%B7%E8%AE%BE%E8%AE%A1)
+* [参与移植工作的注意事项、工作指引及FAQ](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%8F%82%E4%B8%8E%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E3%80%81%E5%B7%A5%E4%BD%9C%E6%8C%87%E5%BC%95%E5%8F%8AFAQ)
+* [面向新人的Bootstrap构建基础指引](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%9D%A2%E5%90%91%E6%96%B0%E4%BA%BA%E7%9A%84Bootstrap%E6%9E%84%E5%BB%BA%E5%9F%BA%E7%A1%80%E6%8C%87%E5%BC%95)
+* [利用本地仓库实现有依赖关系的软件包的顺序构建 ‐ Loong Arch Linux下要求同步升级的软件包的构建方法](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%88%A9%E7%94%A8%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93%E5%AE%9E%E7%8E%B0%E6%9C%89%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E9%A1%BA%E5%BA%8F%E6%9E%84%E5%BB%BA-%E2%80%90-Loong-Arch-Linux%E4%B8%8B%E8%A6%81%E6%B1%82%E5%90%8C%E6%AD%A5%E5%8D%87%E7%BA%A7%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E6%9E%84%E5%BB%BA%E6%96%B9%E6%B3%95)
 
 ## 项目地址 / Repository
 https://github.com/lcpu-club/loongarch-packages
