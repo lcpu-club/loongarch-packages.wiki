@@ -3,9 +3,9 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 * [（可选）在 x86 下参与开发构建的环境配置](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
 * [Loong Arch Linux 移植工作流程](https://wszqkzqk.github.io/2024/08/12/loong-tools-design/)
 
-## 项目负责人 / Maintainers
-- [Pluto](https://github.com/setarcos): 北京大学学生 Linux 俱乐部指导教师
-- [wszqkzqk](https://github.com/wszqkzqk): 北京大学学生 Linux 俱乐部 AP
+## 负责人 / Maintainers
+- [Pluto](https://github.com/setarcos): 项目负责人，北京大学学生 Linux 俱乐部指导教师
+- [wszqkzqk](https://github.com/wszqkzqk): 社区负责人，北京大学学生 Linux 俱乐部 AP
 
 ## 贡献指南 / Contributing
 
