@@ -30,8 +30,8 @@ https://github.com/lcpu-club/loongarch-packages
 
 ## 移植进程 / Porting Progress
 
-* **TODO**
+* [Package Status](https://loongarchlinux.lcpu.dev/new.html)
 
 ### 常见状态 / Common Status
 
-* **TODO**
+* [Arch Linux for LoongArch64](https://loongarchlinux.lcpu.dev/)
