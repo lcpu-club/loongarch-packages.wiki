@@ -13,9 +13,9 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 
 - [YHStar](https://github.com/YHStar): Loong Arch Linux Staff，ISO 维护者，北京大学学生 Linux 俱乐部 AP
 
-### 贡献者 / Contributor
+### 贡献者 / Contributors
 
-- [参见贡献者列表 / See contributors page of this project](https://github.com/lcpu-club/loongarch-packages/graphs/contributors)
+[![Contributors List](https://contrib.rocks/image?repo=lcpu-club/loongarch-packages)](https://github.com/lcpu-club/loongarch-packages/graphs/contributors)
 
 ## 贡献指南 / Contributing
 
