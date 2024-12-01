@@ -6,7 +6,10 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 ## 负责人 / Maintainers
 - [Pluto](https://github.com/setarcos): 项目负责人，北京大学学生 Linux 俱乐部指导教师
 - [wszqkzqk](https://github.com/wszqkzqk): 社区负责人，北京大学学生 Linux 俱乐部 AP
-- [YHStar](https://github.com/YHStar): Loong Arch Linux Stuff，北京大学学生 Linux 俱乐部 AP
+
+## Staff
+
+- [YHStar](https://github.com/YHStar): Loong Arch Linux Staff，北京大学学生 Linux 俱乐部 AP
 
 ## 贡献指南 / Contributing
 
