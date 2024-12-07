@@ -47,3 +47,9 @@ https://github.com/lcpu-club/loongarch-packages
 ### 常见状态 / Common Status
 
 * [Arch Linux for LoongArch64](https://loongarchlinux.lcpu.dev/)
+
+## 授权协议
+
+如无特殊说明，本 Wiki 中的文档均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) 协议发布。
+
+本 Wiki 中的文档大量来自于 [wszqkzqk 的博客](https://wszqkzqk.github.io/)，该博客默认以 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en) 协议发布。本文档已获得 [wszqkzqk](https://github.com/wszqkzqk) 授权承诺：博客网站中有关 Loong Arch Linux 打包的所有内容（即含有 `LoongArchLinux` 标签的博客文章）均可授权本 Wiki 以 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) 协议发布。
