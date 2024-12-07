@@ -173,7 +173,7 @@ done
 
 这些过程可以手动使用命令完成，也可以封装一些脚本来实现，以下是笔者给出的参考实现：
 
-```
+```bash
 #!/bin/bash
 
 PATCH_GIT="https://github.com/lcpu-club/loongarch-packages.git"
@@ -266,7 +266,7 @@ patch导出是应用patch流程的逆过程。对于需要patch适配的软件�
 
 鉴于手动导出patch流程过于繁琐而且可能出错，可以使用笔者给出的补丁导出脚本参考实现。也可以尝试自己开发脚本来简化这个过程，并且欢迎分享给笔者或者[北京大学Linux俱乐部](https://github.com/lcpu-club)。参考实现如下：
 
-```
+```bash
 #!/bin/bash
 
 if [[ "$1" == "--help" || "$1" == "-h" ]]; then
