@@ -20,7 +20,7 @@ Arch Linux主要使用devtools来构建软件包。为了方便拥有x86_64设�
 
 ## PGP Key的导入
 
-由于目前的LoongArchLinux移植签名所用的PGP密钥并不在Arch Linux的`archlinux-keyring`密钥环中，因此需要导入签名密钥。
+由于目前的Loong Arch Linux移植签名所用的PGP密钥并不在Arch Linux的`archlinux-keyring`密钥环中，因此需要导入签名密钥。
 
 目前笔者打包了[北京大学Linux俱乐部](https://github.com/lcpu-club)Arch Linux用户组的密钥环[`archlinux-lcpu-keyring`](https://github.com/lcpu-club/archlinux-lcpu-keyring)。但这一软件包尚未上传到AUR，可以通过以下方式安装：
 
@@ -124,7 +124,7 @@ sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid
 extra-loong64-build
 ```
 
-首次运行时，程序会在`/var/lib/archbuild/`下创建目录`extra-loong64`，如果是Btrfs文件系统，会在`extra-loong64`下创建一个名为`root`的子卷，用于存放LoongArch Linux的基本chroot环境，在后续每次运行构建时，将会对这一子卷中的环境进行升级同步，并创建一个新的快照子卷进行构建。（其他文件系统则是创建普通目录、复制目录）
+首次运行时，程序会在`/var/lib/archbuild/`下创建目录`extra-loong64`，如果是Btrfs文件系统，会在`extra-loong64`下创建一个名为`root`的子卷，用于存放Loong Arch Linux的基本chroot环境，在后续每次运行构建时，将会对这一子卷中的环境进行升级同步，并创建一个新的快照子卷进行构建。（其他文件系统则是创建普通目录、复制目录）
 
 此时如果在同步数据库阶段就提示PGP签名错误，可能是因为没有导入PGP密钥，请自行按照上文[PGP签名的导入](#PGP签名的导入)一节进行检查。如果仅有下载的部分软件包提示签名校验失败，可能是网络问题，重试即可。首次运行无论是否失败，均会在`/var/lib/archbuild/extra-loong64`下创建一个名为`root`的子卷，如果创建并没有成功，在重试时会提示该路径并非Arch Linux的chroot环境，此时请运行`extra-loong64-build -c`清理环境，或者手动删除`/var/lib/archbuild/extra-loong64`下的所有子卷以及`/var/lib/archbuild/extra-loong64`目录本身，然后再次运行。
 
@@ -162,4 +162,4 @@ extra-loong64-build
 
 ## 维护参与
 
-欢迎大家参与北京大学Linux俱乐部的[LoongArch Linux移植工作](https://github.com/lcpu-club/loongarch-packages)！
+欢迎大家参与北京大学Linux俱乐部的[Loong Arch Linux移植工作](https://github.com/lcpu-club/loongarch-packages)！
