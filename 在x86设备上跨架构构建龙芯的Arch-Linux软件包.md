@@ -114,7 +114,11 @@ sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid
 
 ## PKGBUILD的获取
 
-准备工作完成后，可以准备一个包含PKGBUILD的软件包进行测试，PKGBUILD可以自己通过`pkgctl repo clone xxx`下载并自行移植，也可以先从Arch Linux官方克隆仓库，再从目前北京大学Linux俱乐部维护的[补丁仓库](https://github.com/lcpu-club/loongarch-packages)中获取补丁。
+目前（自2024.12.17）`devtools-loong64 >= 1.3.0.patch3-1`已集成获取软件包的工具`get-loong64-pkg`，可以直接使用，详细使用方法可以运行`get-loong64-pkg -h`查看。该工具可以自动从Arch Linux官方仓库**拉取**构建文件，**自动同步更新**，**切换**到相应的版本，并**自动应用**我们的补丁集中维护的**补丁**。需要注意的是，传递的参数是软件包的`pkgbase`，而不是`pkgname`。
+
+```bash
+get-loong64-pkg <package>
+```
 
 ## 首次运行
 
@@ -124,7 +128,7 @@ sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid
 extra-loong64-build
 ```
 
-首次运行时，程序会在`/var/lib/archbuild/`下创建目录`extra-loong64`，如果是Btrfs文件系统，会在`extra-loong64`下创建一个名为`root`的子卷，用于存放Loong Arch Linux的基本chroot环境，在后续每次运行构建时，将会对这一子卷中的环境进行升级同步，并创建一个新的快照子卷进行构建。（其他文件系统则是创建普通目录、复制目录）
+首次运行时，程序会在`/var/lib/archbuild/`下创建目录`extra-loong64`，如果是Btrfs文件系统，会在`extra-loong64`下创建一个名为`root`的子卷，用于存放LoongArch Linux的基本chroot环境，在后续每次运行构建时，将会对这一子卷中的环境进行升级同步，并创建一个新的快照子卷进行构建。（其他文件系统则是创建普通目录、复制目录）
 
 此时如果在同步数据库阶段就提示PGP签名错误，可能是因为没有导入PGP密钥，请自行按照上文[PGP签名的导入](#PGP签名的导入)一节进行检查。如果仅有下载的部分软件包提示签名校验失败，可能是网络问题，重试即可。首次运行无论是否失败，均会在`/var/lib/archbuild/extra-loong64`下创建一个名为`root`的子卷，如果创建并没有成功，在重试时会提示该路径并非Arch Linux的chroot环境，此时请运行`extra-loong64-build -c`清理环境，或者手动删除`/var/lib/archbuild/extra-loong64`下的所有子卷以及`/var/lib/archbuild/extra-loong64`目录本身，然后再次运行。
 
