@@ -646,7 +646,7 @@ Server = https://mirrors.pku.edu.cn/loongarch-lcpu/archlinux/$repo/os/$arch
 如果确实有用小内存机器构建这样大型的软件包的需求，可以在构建命令中向`makechrootpkg`传递`-t /tmp:size=<size-you-want>`参数**覆盖**Arch Linux上游的设定，指定`tmpfs`的大小（可以用绝对大小或者物理内存的百分比表示，此外也可以指定更多参数，参见[Linux内核文档](https://www.kernel.org/doc/html/v6.12/filesystems/tmpfs.html)），例如：
 
 ```bash
-extra-loong64-build -- -t /tmp:size=25G -- -A
+extra-loong64-build -- -t /tmp:size=32G -- -A
 ```
 
 需要注意的是，如果要用以上方法，应当保证`tmpfs`的大小根据内存和swap的总大小合理设置。以下是来自Linux内核文档的警告：
