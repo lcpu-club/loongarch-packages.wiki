@@ -86,8 +86,8 @@
 ## 提交 PR 的一些格式注意事项
 
 1. 每一次修改都从 master 分支的头创建一个新的分支，通常我们用包的名字来当分支名。
-2. 创建一个和包名字同名的文件夹。把 git diff 生成的，对 PKGBUILD 的补丁放进名为 loong64.patch 文件，并放入这个文件夹里。对源码修改的 patch 也放进这个文件夹里。
-3. 按照上面的规范，认真做好 commit 并发起 PR
+2. 创建一个和包名字同名的文件夹。把 eport-loong64-patches 生成的 loong.patch 和导出的其他补丁放进这个文件夹里。
+3. 按照上面的规范，认真做好 commit 并发起 PR。
 
 > 一般我们青睐一个 PR 只带一个 commit，如果一个 PR 内有多次修改，请 rebase/squash 并 force push（或新开 PR）。
 
