@@ -1,11 +1,24 @@
 * 本规则主要参考自 [archriscv 社区 - 开始项目贡献和社区交流前必要学习的概念](https://github.com/felixonmars/archriscv-packages/wiki/%E5%BC%80%E5%A7%8B%E9%A1%B9%E7%9B%AE%E8%B4%A1%E7%8C%AE%E5%92%8C%E7%A4%BE%E5%8C%BA%E4%BA%A4%E6%B5%81%E5%89%8D%E5%BF%85%E8%A6%81%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%A6%82%E5%BF%B5)
 
+## 项目名称
+
+本项目有以下名称或别称，这些名称或别称主要因历史原因或格式要求而存在，均可指代本项目：
+
+* Arch Linux for Loong64
+* Arch Linux for Loongarch64
+* Arch Linux LoongArch
+* Loong Arch Linux
+* archloong
+* Arch Loong64 Port
+
+目前这些概念完全相同。总之，**本项目是Arch Linux针对loong64架构的移植版本**。
+
 ## 社区地位
 
 首先需要理解一下这个仓库与好几个上游之间的关系。
 
-* loongarch-packages, Arch Linux 的下游，但和 Arch Linux 官方没有任何关系。loongarch-packages _**只**_ 用来存一些 loong64 架构特定的编译修复。
-* Arch Linux Official, Arch Linux x86_64 主线，通常方便的说法都称之为 “Arch 上游”
+* loongarch-packages, Arch Linux的下游，但和 Arch Linux 官方没有任何关系。loongarch-packages_**只**_ 用来存一些loong64架构特定的编译修复。
+* Arch Linux Official, Arch Linux x86_64主线，通常方便的说法都称之为 “Arch 上游”
 * Upstream，在目前语境中指代软件的来源，是真正意义上的上游。
 
 ## 关于社区
