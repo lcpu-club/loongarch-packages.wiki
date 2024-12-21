@@ -89,6 +89,8 @@ Arch Linux官方维护有专门用于构建KDE及Qt软件包的工具[kde-build]
 
 # 一般的Bootstrap方法
 
+## 向`makechrootpkg`传递`-I`参数
+
 在Bootsrap的过程中，往往需要在构建环境中添加一些源中没有的软件包，这可以通过`makechrootpkg`的`-I`参数来实现，而在运行`extra-loong64-build`或者`extra-loong64-build`的时候，可以通过`--`参数来添加传递到`makechrootpkg`的参数。
 
 ```bash
@@ -96,11 +98,18 @@ cd <package>
 extra-loong64-build -- -I <package1> -I <package2> ...
 ```
 
+## 本地仓库
+
+如果觉得手动传递`-I`参数比较麻烦，可以参考笔者介绍的[**本地仓库**](https://wszqkzqk.github.io/2024/09/19/build-order-local-repo/)的方法。
+
 # 软件包的手动上传
 
 在打包完成后，如果具有上传权限，开发者可以将软件包上传。没有处理好依赖或者没有重新构建完所有需要重新构建的软件包时**不应当上传软件包**，或**只能**上传到`extra-staging`或者`core-staging`。（一般来说没有构建完所有需要构建的包时最好**什么源都不要上传**，只有在问题十分复杂，需要多个开发者协作解决时才上传`staging`，否则请参见本文介绍的[**Bootstrap方法**](#一般的Bootstrap方法)或者[**本地仓库**](https://wszqkzqk.github.io/2024/09/19/build-order-local-repo/)的使用，先在本地解决好，再一次性上传~~，当软件包没有依赖和重构建问题时，可以上传到`extra-testing`或者`core-testing`。如果软件包很简单稳定，完全不需要测试，才可以上传到`extra`或者`core`~~。由于我们目前只跟进Arch Linux官方的`extra`和`core`仓库，因此一般也不上传testing仓库。
 
-需要注意的是，如果软件包存在需要一并上传的依赖或者需要重新构建的软件包，应当**一并上传，不要遗漏**。
+需要注意的是：
+
+* 如果软件包存在需要一并上传的依赖或者需要重新构建的软件包，应当**一并上传，不要遗漏**
+* 不管什么情况，同一个`pkgbase`下（即同一个构建仓库下）的软件包（各个`pkgname`）应当**一并上传，不要遗漏**；哪怕是重新修改PKGBUILD的时候看起来只影响了其中的部分软件包，也应当将**所有**软件包一并上传
 
 上传可以使用一些脚本来简化，例如：
 
@@ -512,10 +521,12 @@ Username for 'https://gitlab.archlinux.org':
 
 * 这个软件是仅相关于Loong Arch Linux的软件包，没有由Arch Linux维护
   * 例如`archlinux-lcpu-keyring`，`devtools-loong64`
+  * 这些软件包不能用上游的`pkgctl repo clone`，但是可以**正常用`get-loong64-pkg`获取**
 * 未以`pkgbase`来克隆软件包仓库
   * 注意上游的软件包仓库名是`pkgbase`，而**不一定**是`pkgname`
   * 同一`pkgbase`可能会包括多个`pkgname`的软件包
     * 例如`rust`提供了`rust`、`rust-musl`、`rust-src`、`rust-wasm`等软件包，这些软件包都在`rust`这一仓库中
+  * 无论是`pkgctl`还是`get-loong64-pkg`，都需要使用`pkgbase`来克隆软件包仓库
 * 单纯把软件包名敲错了
 
 ## 我想保存/查看某一次的构建环境怎么办？
@@ -602,7 +613,7 @@ Do you want to delete it? [Y/n]
 
 这表示的是软件包的校验和不匹配，一般来说**重新运行命令**，尝试**重新下载**软件包即可解决。
 
-对于架构为`any`的包， 用户自行在x86下载的更新包与龙芯的包可能同名但是构建环境与签名者不同，很可能会出现这个错误。
+对于架构为`any`的包， 用户自行在**x86下载的更新包**与**龙芯的包**可能**同名**但是构建环境与签名者不同，很可能会出现这个错误。
 
 如果不愿意被重试困扰，可以在运行的构建命令中向`makechrootpkg`传递`-d`参数，为构建环境指定不同的缓存目录，例如：
 
