@@ -17,7 +17,7 @@
 
 首先需要理解一下这个仓库与好几个上游之间的关系。
 
-* loongarch-packages, Arch Linux的下游，但和 Arch Linux 官方没有任何关系。loongarch-packages _**只**_ 用来存一些loong64架构特定的编译修复。
+* loongarch-packages, Arch Linux的下游，但和Arch Linux官方没有任何关系。loongarch-packages _**只**_ 用来存一些loong64架构特定的编译修复。
 * Arch Linux Official, Arch Linux x86_64主线，通常方便的说法都称之为 “Arch 上游”
 * Upstream，在目前语境中指代软件的来源，是真正意义上的上游。
 
