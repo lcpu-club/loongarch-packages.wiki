@@ -55,6 +55,11 @@ paru -S devtools-loong64
 
 * `loong.patch`是主要针对`PKGBUILD`的patch文件
   * 也可能包含其他Arch Linux**官方**软件包仓库**git跟踪**的文件
+    * **不推荐**
+    * 如果直接修改非`PKGBUILD`的git跟踪文件将必然需要修改`PKGBUILD`的checksum数组
+      * 上游更新后容易在`loong.patch`应用时带来冲突
+    * 建议额外维护一个对应的`.diff`文件，在`PKGBUILD`中应用
+      * 参考：[pacman/loong.patch](https://github.com/lcpu-club/loongarch-packages/blob/7acdf42d0c47175a90b3d8a666e259f9ed7121a6/pacman/loong.patch#L19)或[electron32/loong.patch](https://github.com/lcpu-club/loongarch-packages/blob/e302e49d9b032ede5517ac6532f10c76524852cc/electron32/loong.patch#L9)
 * 其他文件则可能是针对软件包的其他patch文件或者特别适用于龙芯的的配置文件，须添加在`PKGBUILD`的`source`数组中
 * 目前（自2024.12.17）`devtools-loong64 >= 1.3.0.patch3-1`已集成补丁导出工具`export-loong64-patches`。以上内容，包括`loong.patch`和其他补丁，均应当由`export-loong64-patches`自动导出。
 
@@ -96,6 +101,21 @@ paru -S devtools-loong64
 ```bash
 get-loong64-pkg erofs-utils
 ```
+
+
+### 软件包PGP签名的导入与验证
+
+许多软件包在PKGBUILD中会指明需要验证PGP签名，如果在构建时没有导入相应的PGP密钥，会导致构建失败。目前有以下几种解决方案：
+
+1. 在**宿主机**的`~/.gnupg/gpg.conf`中添加`auto-key-retrieve`选项，这样在构建时会自动从密钥服务器下载PGP密钥。
+   * 缺点是PGP服务器上可能没有相应的密钥
+2. 一般来说，软件包的PGP密钥会在软件包`keys`子目录下提供，可以在构建前从`keys`中导入密钥
+   * 缺点是`keys`下的密钥一般是`devtools`的`export-pkgbuild-keys`自动导出的，可能会有一些问题
+3. 考虑到Arch Linux官方上游会对软件包的PGP密钥进行验证，而在我们的构建环境中使用hash验证已经可以基本保证源的完整性与可靠性，因此我们可以考虑在构建流程中**跳过**PGP验证
+   * `extra-loong64-build`参数组中在`--`后的参数会传递给`makechrootpkg`，而`makechrootpkg`参数组中在`--`后的参数会传递给`makepkg`
+   * 因此使用`extra-loong64-build -- -- --skippgpcheck`可以跳过PGP验证
+
+其中，1、2两种方法可结合使用。
 
 ### 构建尝试
 
