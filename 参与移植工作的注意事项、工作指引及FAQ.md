@@ -378,7 +378,6 @@ prepare() {
     # to avoid `relocation R_LARCH_B26 overflow`
     export CFLAGS="${CFLAGS} -mcmodel=medium"
     export CXXFLAGS="${CXXFLAGS} -mcmodel=medium"
-    export RUSTFLAGS="${RUSTFLAGS} -C code-model=medium"
 
     ......
 }
@@ -386,11 +385,13 @@ prepare() {
 
 `-mcmodel=medium`会使得编译器使用`medium`模型，这样可以扩大地址空间，允许更大的跳转范围（2 GiB）。
 
+* 自Rust 1.83起，Rust的Code Model默认为`medium`，因此不需要再额外设置`export RUSTFLAGS="${RUSTFLAGS} -C code-model=medium"`
+
 ### LTO出错：换链接器还是禁用LTO？
 
 #### 因链接器Bug导致的LTO失败
 
-目前的`binutils`版本（`2.43+r4+g7999dae6961-1`）存在一些Bug，可能会在链接时出现段错误等情况，尤其是在LTO时，这时候我们一般有两种选择：
+目前的`binutils`版本存在一些Bug，可能会在链接时出现段错误等情况，尤其是在LTO时，这时候我们一般有两种选择：
 
 * 改用`mold`链接器
   * 在`PKGBUILD`的`prepare()`函数中加入以下内容：
@@ -429,29 +430,33 @@ Error: no match insn: xxx xxx xxx
 
 ### `binutils`的Bug：设置`-mcmodel=medium`后仍然链接失败
 
-* 与上一小节类似，目前**建议直接改用`mold`链接器**（`export LDFLAGS="${LDFLAGS} -fuse-ld=mold"`）
-* 如果`mold`链接器会引入新的问题，必须使用`bfd`时，可以尝试以下方法
+* `bintuils`自`2.43_1+r171+g01da089627be-1`已经修复了`relax`的问题，参见[Commit bb9a0a3](https://github.com/bminor/binutils-gdb/commit/bb9a0a36e78aa564021b377a4a7fab4851b2c22b)，不应该再出现这个问题
+* 以下内容理论上应该没有必要使用
 
-目前的`binutils`版本（`2.43+r4+g7999dae6961-1`）存在问题，`relax`时对指令进行了错误的优化，导致即使设置了`-mcmodel=medium`也会出现`relocation R_LARCH_B26 out of range`问题。这一问题即将修复，但是尚未发布。
-
-如果不改用其他链接器，可以通过在`LDFLAGS`中加入`-Wl,--no-relax`来避免这一问题。
-
-```bash
-prapre() {
-    ......
-
-    # Add ` -mcmodel=medium` to CFLAGS etc.
-    # to avoid `relocation R_LARCH_B26 overflow`
-    export CFLAGS="${CFLAGS} -mcmodel=medium"
-    export CXXFLAGS="${CXXFLAGS} -mcmodel=medium"
-    export RUSTFLAGS="${RUSTFLAGS} -C code-model=medium"
-    export LDFLAGS="${LDFLAGS} -Wl,--no-relax"
-
-    ......
-}
-```
-
-待`binutils`修复后，应当将这一修改去除。
+> * 与上一小节类似，目前**建议直接改用`mold`链接器**（`export LDFLAGS="${LDFLAGS} -fuse-ld=mold"`）
+> * 如果`mold`链接器会引入新的问题，必须使用`bfd`时，可以尝试以下方法
+> 
+> 目前的`binutils`版本（`2.43+r4+g7999dae6961-1`）存在问题，`relax`时对指令进行了错误的优化，导致即使设置了`-mcmodel=medium`也会出现`relocation R_LARCH_B26 out of range`问题。这一问题即将修复，但是尚未发布。
+> 
+> 如果不改用其他链接器，可以通过在`LDFLAGS`中加入`-Wl,--no-relax`来避免这一问题。
+> 
+> ```bash
+> prapre() {
+>     ......
+> 
+>     # Add ` -mcmodel=medium` to CFLAGS etc.
+>     # to avoid `relocation R_LARCH_B26 overflow`
+>     export CFLAGS="${CFLAGS} -mcmodel=medium"
+>     export CXXFLAGS="${CXXFLAGS} -mcmodel=medium"
+>     export LDFLAGS="${LDFLAGS} -Wl,--no-relax"
+> 
+>     ......
+> }
+> ```
+> 
+> 待`binutils`修复后，应当将这一修改去除。
+> 
+> * 自Rust 1.83起，Rust的Code Model默认为`medium`，因此不需要再额外设置`export RUSTFLAGS="${RUSTFLAGS} -C code-model=medium"`
 
 ## QEMU User特异性问题
 
@@ -690,10 +695,11 @@ GitHub的PR/Commit页面提供了`diff`和`patch`的下载功能，在对应的P
 * [ArchWiki](https://wiki.archlinux.org/)
 * [Arch Linux Packaging Standards](https://wiki.archlinux.org/title/Arch_packaging_standards)
 * [Arch RISC-V Port Wiki](https://github.com/felixonmars/archriscv-packages/wiki)
-* [在x86设备上跨架构构建LoongArch的Arch Linux软件包](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
+* [在x86设备上跨架构构建LoongArch的Arch Linux软件包 by wszqkzqk](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
 * [Arch RISC-V Port Wiki - 我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
 * [Arch RISC-V Port Wiki - 完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
 * [利用本地仓库实现有依赖关系的软件包的顺序构建 by wszqkzqk](https://wszqkzqk.github.io/2024/09/19/build-order-local-repo/)
 * [Loong Arch Linux维护中可能用到Bootstrap构建方法 by wszqkzqk](https://wszqkzqk.github.io/2024/11/20/Loong-Arch-Linux-Bootstrap-Packages/)
+* [为龙架构的Arch Linux构建Chromium与Electron by wszqkzqk](https://wszqkzqk.github.io/2025/01/04/archlinux-loong64-chromium-electron/)
 * [LoongArch介绍 — The Linux Kernel documentation](https://www.kernel.org/doc/html/latest/translations/zh_CN/arch/loongarch/introduction.html)
 * [LoongArch 指令集架构的文档](https://github.com/loongson/LoongArch-Documentation/releases/latest/download/LoongArch-Vol1-v1.10-CN.pdf)
