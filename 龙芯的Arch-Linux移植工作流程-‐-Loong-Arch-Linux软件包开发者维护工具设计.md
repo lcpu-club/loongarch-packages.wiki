@@ -146,6 +146,12 @@ extra-loong64-build -- -- -A
   * ~~如果要针对最新的维护状况构建，请使用**`extra-testing-loong64-build`**或者`extra-staging-loong64-build`~~
   * 目前我们只跟进Arch Linux官方的`core`和`extra`仓库，因此**一般只使用`extra-loong64-build`**
 
+如果想要保留对构建时间的记录，以及更加完整的构建日志，可以使用`script`命令：
+
+```bash
+script -c "time extra-loong64-build -- -- -A" build-log-all.log
+```
+
 #### 首次构建可能问题
 
 首次运行时，程序会在`/var/lib/archbuild/`下创建目录`extra-loong64`，如果是Btrfs文件系统，会在`extra-loong64`下创建一个名为`root`的子卷，用于存放LoongArch Linux的基本chroot环境，在后续每次运行构建时，将会对这一子卷中的环境进行升级同步，并创建一个新的快照子卷进行构建。（其他文件系统则是创建普通目录、复制目录）
@@ -213,7 +219,7 @@ export-loong64-patches
 * [ArchWiki](https://wiki.archlinux.org/)
 * [Arch Linux Packaging Standards](https://wiki.archlinux.org/title/Arch_packaging_standards)
 * [Arch RISC-V Port Wiki](https://github.com/felixonmars/archriscv-packages/wiki)
-* [在x86设备上跨架构构建LoongArch的Arch Linux软件包](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
+* [在x86设备上跨架构构建LoongArch的Arch Linux软件包 by wszqkzqk](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/)
 * [Arch RISC-V Port Wiki - 我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
 * [Arch RISC-V Port Wiki - 完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
 * [北京大学Linux俱乐部Arch Linux for Loongarch64项目维护网页](https://loongarchlinux.lcpu.dev/)
@@ -224,5 +230,6 @@ export-loong64-patches
 * [龙芯Arch Linux移植技巧 by wszqkzqk](https://wszqkzqk.github.io/2024/08/22/loongarchlinux-port-tips/)
 * [利用本地仓库实现有依赖关系的软件包的顺序构建 by wszqkzqk](https://wszqkzqk.github.io/2024/09/19/build-order-local-repo/)
 * [Loong Arch Linux维护中可能用到Bootstrap构建方法 by wszqkzqk](https://wszqkzqk.github.io/2024/11/20/Loong-Arch-Linux-Bootstrap-Packages/)
+* [为龙架构的Arch Linux构建Chromium与Electron by wszqkzqk](https://wszqkzqk.github.io/2025/01/04/archlinux-loong64-chromium-electron/)
 * [LoongArch介绍 — The Linux Kernel documentation](https://www.kernel.org/doc/html/latest/translations/zh_CN/arch/loongarch/introduction.html)
 * [LoongArch 指令集架构的文档](https://github.com/loongson/LoongArch-Documentation/releases/latest/download/LoongArch-Vol1-v1.10-CN.pdf)
