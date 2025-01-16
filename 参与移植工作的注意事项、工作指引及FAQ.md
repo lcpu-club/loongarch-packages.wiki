@@ -145,10 +145,10 @@ VER=${TEMP2##*-}
 NAME=${TEMP2%-*}
 
 gpg --detach-sign --use-agent $PKG_PATH
-if [[ ! -e $PKG_PATH.sig ]]; then
-    echo "$PKG_PATH.sig not found! Exiting..."
-    exit 1
-fi
+while [[ ! -s $PKG_PATH.sig ]]; do
+    echo "Signature file not found or empty. Trying to sign again..."
+    gpg --detach-sign --use-agent $PKG_PATH
+done
 
 rsync -e "ssh -p ${PORT}" -p '--chmod=ug=rw,o=r' -c -h -L --progress --partial -y $PKG_PATH{,.sig} $TIER0SERVER:$_remote_path/$REPO/os/loong64/
 ssh -tt $TIER0SERVER -p $PORT "cd $_remote_path/$REPO/os/loong64/; flock /tmp/loong-repo-$REPO.lck repo-add -R $REPO.db.tar.gz $PKG"
@@ -597,6 +597,22 @@ makepkg -R
 
 然而，**笔者并不推荐这种做法**，笔者仍然建议按照官方的流程来运行构建命令。此外，校内具有上传权限的开发者请注意，由这样的方式得到的软件包**一律禁止上传**，只能用于本地的Bootstrap用途。
 
+### 在保存的环境中操作git源代码仓库
+
+`archbuild`会将存储构建源码的整个`PKGBUILD`所在目录`pkgbase`挂载到构建环境的`/startdir`目录下，当我们离开构建环境后，这个目录会被卸载。此时，如果我们再尝试对git源代码仓库进行操作，会因为找不到`/startdir`下的object而报错。
+
+如果需要用`systemd-nspawn`进入保存的环境中操作git源代码仓库，可以将宿主的`PKGBUILD`和构建源码的所在的`pkgbase`目录挂载到构建环境的`/startdir`目录下，例如：
+
+```bash
+sudo systemd-nspawn -aD /var/lib/archbuild/extra-loong64-build/<user-name> --bind /path/to/your/pkgbase:/startdir
+```
+
+如果我们是希望直接在宿主的环境中操作git源代码仓库，则需要修改git仓库设定的`.git/objects/info/alternates`，将其指向宿主的实际`objects`目录，例如：
+
+```bash
+find /path/to/the/git/repo -type f -path '*/.git/objects/info/alternates' -exec sed -i -e 's|^/startdir|/path/to/your/pkgbase|g' {} +^C
+```
+
 ## 网络环境不稳定导致下载失败
 
 有时候我们的网络环境不稳定，导致构建所需的源代码下载失败，而如果反复运行构建命令，又存在重新创建环境等资源开销，较为缓慢。
@@ -692,6 +708,48 @@ GitHub的PR/Commit页面提供了`diff`和`patch`的下载功能，在对应的P
    * 如果**一个PR**有**多个Commit**且上游合并的时候**没有squash**，可以直接**应用merge commit**，但是需要加上`-m 1`参数
 2. 上游尚未存在相关Commit，或者本身使用tarball构建，并非git仓库，**优先在`source`中添加[指向上游Patch的链接](#如何从GitHub的PR/Commit中获取Patch)**
 3. 相关PR变动过于频繁，以上两种情况均不可行时，才考虑将Patch文件**拉到本地并放入`source`中**
+
+## 某git仓库太大，我是否可以从国内的镜像源克隆再给`makepkg`使用
+
+由于国内网络环境的原因，有时候我们直接从`PKGBUILD`指定的git地址克隆一个完整且巨大的仓库可能会非常困难，如果这一仓库在国内有可以高速访问的镜像，我们确实也可以先从镜像源克隆一份，然后再经过一些处理后给`makepkg`使用。
+
+首先我们先从国内的某个镜像源（比如Gitee、GitCode或者某些国内的GitHub镜像站等）克隆一份，这里需要注意的是，我们推荐将这一用于存储的仓库克隆为bare仓库，遵从上游`makepkg`的习惯：
+
+```bash
+git clone --bare <mirror-repo-url> <path-to-bare-repo>
+```
+
+然后，根据`PKGBUILD`的`source`数组中的地址，重新指定我们从镜像源克隆的仓库的远程地址：
+
+```bash
+cd <path-to-bare-repo>
+git remote set-url origin <upstream-repo-url>
+```
+
+此外，由于`makepkg`通常会使用`git tag`来切换到指定的版本，我们必须要保证在每次`makepkg`自动`git fetch`时一并获取`tag`（`makepkg`克隆的仓库自动设定了这项设置，手动克隆的则默认没有开启，需要自行设定），避免没有拉取到上游的`tag`导致找不到对应的版本。我们可以通过以下命令开启这一设置：
+
+```bash
+git config fetch.pruneTags true
+```
+
+最后，将该仓库移动到`PKGBUILD`所在目录的指定名称，即可给`makepkg`使用。
+
+## `makepkg`克隆下来的git仓库是bare仓库，如何测试、应用Patch
+
+Arch Linux的`makepkg`会把仓库克隆成bare仓库，其中没有工作目录的，因此无法直接在这个仓库中进行修改。如果需要在本地测试、应用Patch，可以将这个bare仓库克隆一份非bare仓库，例如：
+
+```bash
+git clone <path-to-bare-repo> <path-to-non-bare-repo>
+```
+
+这一克隆过程仅涉及在本地的复制和处理，不会涉及网络传输，因此速度很快。后续，我们可能还需要将这个非bare仓库的`origin`指向上游仓库，例如：
+
+```bash
+cd <path-to-non-bare-repo>
+git remote set-url origin <upstream-repo-url>
+```
+
+然后就可以在这个非bare仓库中进行修改、测试、应用Patch了。
 
 # 更多阅读材料
 
