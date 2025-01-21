@@ -1,5 +1,9 @@
 Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 
+<div align="center">
+![logo-high-res-with-alpha](https://github.com/user-attachments/assets/20839d6a-d886-48ed-9896-cab009a61112)
+</div>
+
 * [（可选）在 x86 下参与开发构建的环境配置](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%9C%A8x86%E8%AE%BE%E5%A4%87%E4%B8%8A%E8%B7%A8%E6%9E%B6%E6%9E%84%E6%9E%84%E5%BB%BA%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85)
 * [Loong Arch Linux 移植工作流程](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B-%E2%80%90-Loong-Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85%E5%BC%80%E5%8F%91%E8%80%85%E7%BB%B4%E6%8A%A4%E5%B7%A5%E5%85%B7%E8%AE%BE%E8%AE%A1)
 
