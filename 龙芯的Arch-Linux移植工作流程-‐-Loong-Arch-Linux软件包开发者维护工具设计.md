@@ -31,12 +31,10 @@ Loong Arch Linux是Arch Linux的龙芯移植版本，目前龙芯Linux社区较�
 
 Loong Arch Linux移植签名所用的PGP密钥并不在Arch Linux的`archlinux-keyring`密钥环中，因此需要导入签名密钥。
 
-目前笔者打包了[北京大学Linux俱乐部](https://github.com/lcpu-club)Arch Linux用户组的密钥环[`archlinux-lcpu-keyring`](https://github.com/lcpu-club/archlinux-lcpu-keyring)。但这一软件包尚未上传到AUR，可以通过以下方式安装：
+目前笔者打包了[北京大学Linux俱乐部](https://github.com/lcpu-club)Arch Linux用户组的密钥环[`archlinux-lcpu-keyring`](https://github.com/lcpu-club/archlinux-lcpu-keyring)。可以从AUR中安装：
 
 ```bash
-git clone https://github.com/lcpu-club/archlinux-lcpu-keyring.git
-cd archlinux-lcpu-keyring
-makepkg -si
+paru -S archlinux-lcpu-keyring
 ```
 
 ### 安装[`devtools-loong64`](https://github.com/lcpu-club/devtools-loong)
@@ -48,6 +46,8 @@ paru -S devtools-loong64
 ```
 
 对于在容器中运行x86_64 Arch Linux的用户，还需要参考笔者在另一篇博客中的[`binfmt_misc` FLAGS说明](https://wszqkzqk.github.io/2024/08/08/devtools-loong64/#binfmt_misc-flags说明仅针对在容器中运行x86-arch-linux的用户)一节进行设置。其他用户可以忽略。
+
+在构建软件包前，需要注意`devtools-loong64`的版本是否为最新版本。`devtools-loong64`的更新可能会带来重要的功能更新，或者新的默认编译参数，因此请记得**在构建软件包前确认`devtools-loong64`为最新版本**。
 
 # 维护仓库
 
