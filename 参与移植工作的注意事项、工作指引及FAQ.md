@@ -175,7 +175,7 @@ end
 
 # 使用QEMU System测试
 
-QEMU User模式下的容器没有自己的内核，显然无法用于内核测试。因此，我们需要在龙芯实体机或者QEMU System模式下进行内核测试。在实体机下的测试相对比较好理解，这里主要介绍在没有龙芯实体机时使用QEMU System模式测试内核。
+QEMU User模式下的容器没有自己的内核，显然无法用于内核测试。因此，我们需要在龙芯实体机或者QEMU System模式下进行内核测试（事实上包括但不限于内核）。在实体机下的测试相对比较好理解，这里主要介绍在没有龙芯实体机时使用QEMU System模式测试内核。
 
 在获取或者自己构建了Loong Arch Linux的qcow2镜像后，我们可以使用`qemu-system-loongarch64`来启动虚拟机，例如：
 
@@ -206,6 +206,8 @@ qemu-system-loongarch64 \
   * 此外，由于`edk2-loongarch64`是`any`包，也可以直接在非`loong64`架构的机器上安装该软件包
 * `-hda <path-to-your-image>`：指定虚拟机使用的qcow2镜像
 * `-virtfs local,path=<path-to-your-sharing-directory>,mount_tag=host0,security_model=passthrough,id=host0`：将宿主机的目录目录共享给虚拟机
+
+如果不需要启动GUI，**只在终端中操作**,可以去掉`-serial stdio`,并**加入`-nographic`参数**。
 
 对于需要传递给虚拟机的软件包，可以复制或者`bind mount`到共享目录下，供虚拟机使用。
 
@@ -259,13 +261,26 @@ sudo rmmod nbd
 
 # Patch维护技巧：避免冲突
 
+## 内容插入的原则（`source`、哈希数组等）
+
+由于“主要矛盾”不同，在本项目的维护中，语句插入的原则也可能与Arch Linux上游有所不同。我们维护的是针对Arch Linux官方构建文件的补丁集，因此我们需要尽量避免与上游日常升级的修改产生冲突。
+
+上游可能一般按照字母顺序来插入新的依赖或者新的选项，但是在我们的项目中，我们可以将新的依赖或者新的选项插入到**上下文最不容易被上游修改的地方**，以便减少冲突的发生。
+
+由于`PKGBUILD`本质上是一个Bash脚本文件，对于新加入的`source`和哈希值等数组的内容，如果要最大程度地避免上游修改带来的冲突，我们可以**使用`+=`来添加新的元素**，而不是直接修改数组的内容。
+
+```bash
+source+=(...)
+sha256sums+=(...)
+```
+
 ## 对`PKGBUILD`大段删除的处理
 
 有时候，由于某个功能整体不支持loong64，需要删除`PKGBUILD`中的大段代码；然而，如果这些被删除的代码在Arch Linux官方的维护中存在频繁更改，那么在以后应用`loong.patch`时就很可能会出现冲突。
 
 为了避免这样的情况，我们可以将直接删除改为写成多行注释，例如，如果我们想要删除掉opencv的PKGBUILD中有关cuda的构建，我们可以在其前面插入`: <<COMMENT_SEPARATOR`，在其后面插入`COMMENT_SEPARATOR`，这样就可以在一定程度上避免上游对这个函数部分的修改导致的冲突。
 
-```PKGBUILD
+```bash
   # Use a "multi-line comment" to keep patch from rotting
   : <<COMMENT_SEPARATOR
   CFLAGS="${CFLAGS} -fno-lto" CXXFLAGS="${CXXFLAGS} -fno-lto" LDFLAGS="${LDFLAGS} -fno-lto" \
@@ -279,22 +294,24 @@ COMMENT_SEPARATOR
 
 值得注意的是，如果我们不需要某个包的`package()`函数，我们应当直接将这个包**从`pkgname`数组中移除**，此时对应的`package()`函数会被忽略，因此不用删除或者注释掉。
 
-## 内容插入的原则（`source`、哈希数组等）
+如果仍然担心直接删除会导致冲突，也可以不在原处改动，而是在`PKGBUILD`末尾追加从Bash数组中删除对应的元素的操作，例如：
 
-此外，由于“主要矛盾”不同，语句插入的原则也发生了变化。比如，一般按照字母顺序来插入新的依赖或者新的选项，但是在这种情况下，我们可以将新的依赖或者新的选项插入到**上下文最不容易被上游修改的地方**，这样可以减少冲突的发生。
-
-由于`PKGBUILD`本质上是一个bash文件，对于新加入的`source`和哈希值等数组的内容，如果要最大程度地避免上游修改带来的冲突，我们可以**使用`+=`来添加新的元素**，而不是直接修改数组的内容。
-
-```PKGBUILD
-source+=(...)
-sha256sums+=(...)
+```bash
+pkgname=(${pkgname[@]/ollama-cuda})
+pkgname=(${pkgname[@]/ollama-rocm})
+makedepends=(${makedepends[@]/hipblas})
+makedepends=(${makedepends[@]/cuda})
 ```
 
 ## 应用了额外Patch的包含`pkgver()`函数的软件包
 
 `pkgver()`函数一般通过`git`等工具来获取软件包的版本号，然而由于环境不同，可能会导致`pkgver()`函数获取到的版本号（尤其是hash的位数）不同。（此时可能会存在导出的`loong.patch`中包含对`pkgver`变量的修改，这是**不允许**的）
 
-为了避免这种情况，我们应当删除或者注释掉`pkgver()`函数，保证软件包使用的是上游的版本号。
+为了避免这种情况，我们应当删除或者注释掉`pkgver()`函数，保证软件包使用的是上游的版本号。当然，更好的办法是向上游反馈，要求在`pkgver()`函数的`git`命令中添加`--abbrev=12`等参数，以保证版本号的一致性。向上游反馈这个问题时，一般附加以“增加构建的可复现性”等理由，或者援引先例来说明这个问题的重要性。（一般不宜直接、单独以本项目的需要为理由）有关此问题的Arch Linux上游修改先例：
+
+* [gcc #14](https://gitlab.archlinux.org/archlinux/packaging/packages/gcc/-/issues/14)
+* [gcc commit 9dc7297f](https://gitlab.archlinux.org/archlinux/packaging/packages/gcc/-/commit/9dc7297f6752c8592b603c9949613f56fe018453)
+* [gcc commit 158c088f](https://gitlab.archlinux.org/archlinux/packaging/packages/gcc/-/commit/158c088f6220da200e1a5986857b1fb8ce15e303)
 
 # Patch的获取
 
