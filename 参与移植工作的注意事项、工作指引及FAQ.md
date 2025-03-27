@@ -301,6 +301,7 @@ makedepends=(${makedepends[@]/cuda})
   * 如果上游已经修复但是没有发布，可以从**上游的Git仓库**中获取Patch
     * 未合并的PR也可以作为我们临时修复的Patch
   * 善用GitHub的检索功能，关键字一般可以选择`loongarch`、`loong`、`loongson`、`loongarch64`、`loong64`等
+  * 注意：如果上游有相关修复，一定要**优先使用上游的修复**
 * 其他支持loongarch发行版
   * [Gentoo/Loongson Support Overlay](https://github.com/xen0n/loongson-overlay)
   * [ABBS/ACBS tree for AOSC OS package metadata, build configuration, scripts, and patches](https://github.com/AOSC-Dev/aosc-os-abbs)
@@ -705,6 +706,8 @@ extra-loong64-build -- -t /tmp:size=32G -- -A
 ## 如何从GitHub的PR/Commit中获取Patch
 
 GitHub的PR/Commit页面提供了`diff`和`patch`的下载功能，在对应的PR/Commit页面下，只需要在PR或者Commit号后面加上`.patch`或者`.diff`即可跳转到对应的Patch页面，该Patch可以直接放到`PKGBUILD`的`source`中，但是建议用`::`分隔来指定Patch的名字。（要求Patch文件名需要有实际意义）
+
+由于从GitHub获取的`.patch`文件中包含了时间、commit hash等容易变化的信息，尤其是commit hash的位数可能出现不一致，导致文件的**checksum出现变化**，因此笔者**更建议使用`.diff`文件**，`.diff`文件中只包含了文件的相对路径和变动内容，不包含commit hash等信息，更加稳定。
 
 ## 上游已合并但未发布的Commit/未合并的PR导出的Patch在`source`中优先写链接还是写本地Patch文件
 
