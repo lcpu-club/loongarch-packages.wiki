@@ -279,9 +279,11 @@ COMMENT_SEPARATOR
 如果仍然担心直接删除会导致冲突，也可以不在原处改动，而是在`PKGBUILD`末尾追加从Bash数组中删除对应的元素的操作，例如：
 
 ```bash
-pkgname=(${pkgname[@]/ollama-cuda})
-makedepends=(${makedepends[@]/cuda})
+pkgname=($(printf "%s\n" "${pkgname[@]}" | grep -Ev '^(torchvision-cuda|python-torchvision-cuda)$'))
+makedepends=($(printf "%s\n" "${makedepends[@]}" | grep -Ev '^(cuda|cudnn|python-pytorch-opt-cuda)$'))
 ```
+
+这里使用`printf "%s\n"`来将数组元素逐行输出，然后使用`grep -Ev`来过滤掉不需要的元素，最后再将结果赋值回数组。这里`grep`使用了正则表达式的`^`和`$`来匹配行首和行尾，确保只删除完全匹配的元素。这一方式也更加灵活，可以使用任何合法的正则表达式来匹配需要删除的元素。对某些`pkgname`、`depends`和`makedepends`等**数组**常常发生**变动**的软件包，我们可以使用这种删除方式来**避免补丁冲突**。
 
 ## 应用了额外Patch的包含`pkgver()`函数的软件包
 
@@ -371,7 +373,7 @@ PR参考示例：[GitHub Google/libultrahdr PR#303](https://github.com/google/li
 
 * 程序**静态链接**到了2025.1.21**之前**`devtools-loong64 < 1.3.1.patch2-1`构建的且没有手动指定`-mcmodel=medium`的**系统库或者对象文件**
   * 此时应该**重新构建**这些包含没有覆盖的系统库或者对象文件的依赖包
-* 软件包的构建文件中因为各种原因，没有使用系统的`CFLAGS`和`CXXFLAGS`
+* 软件包的构建系统因为各种原因，**没有使用全局的`CFLAGS`和`CXXFLAGS`**
   * 此时可能可以在构建文件等地方手动添加指定Code Model的参数
 
 以下方法仅在`devtools-loong64 < 1.3.1.patch2-1`时使用，目前**已失效**，仅供存档：
