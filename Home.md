@@ -36,6 +36,13 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 * [利用本地仓库实现有依赖关系的软件包的顺序构建 ‐ Loong Arch Linux下要求同步升级的软件包的构建方法](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%88%A9%E7%94%A8%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93%E5%AE%9E%E7%8E%B0%E6%9C%89%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E9%A1%BA%E5%BA%8F%E6%9E%84%E5%BB%BA-%E2%80%90-Loong-Arch-Linux%E4%B8%8B%E8%A6%81%E6%B1%82%E5%90%8C%E6%AD%A5%E5%8D%87%E7%BA%A7%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E6%9E%84%E5%BB%BA%E6%96%B9%E6%B3%95)
 * [面向新人的Bootstrap构建基础指引](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%9D%A2%E5%90%91%E6%96%B0%E4%BA%BA%E7%9A%84Bootstrap%E6%9E%84%E5%BB%BA%E5%9F%BA%E7%A1%80%E6%8C%87%E5%BC%95)
 
+如果已经对项目**有一定的了解**，但是**不知道从什么任务着手**，可以查看：
+
+* [软件包状态页](https://loongarchlinux.lcpu.dev/status)：可以在状态页中查找构建失败的软件包，并根据其日志尝试修复
+  * 可以设置`Filter Fails`过滤构建失败的软件包及其构建出错的阶段
+* [loongshot仓库的compare86.py脚本](https://github.com/lcpu-club/loongshot)：位于仓库的`scripts/compare86.py`，用于对比x86上游与我们的移植的版本
+  * 可以使用`compare86.py -SB`获取我们的移植中的叶子（leaf）包，即依赖关系已经满足但仓库中尚未存在的包，并尝试修复
+
 ## 项目地址 / Repository
 https://github.com/lcpu-club/loongarch-packages
 
