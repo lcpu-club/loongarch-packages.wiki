@@ -6,13 +6,14 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
 
 </div>
 
-* Ask LLM About the Projects (may not be accurate): [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lcpu-club/loongarch-packages)
+* 向大语言模型询问这个项目: [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lcpu-club/loongarch-packages)
 * [（可选）在 x86 下参与开发构建的环境配置](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%9C%A8x86%E8%AE%BE%E5%A4%87%E4%B8%8A%E8%B7%A8%E6%9E%B6%E6%9E%84%E6%9E%84%E5%BB%BA%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85)
 * [Loong Arch Linux 移植工作流程](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%BE%99%E8%8A%AF%E7%9A%84Arch-Linux%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B-%E2%80%90-Loong-Arch-Linux%E8%BD%AF%E4%BB%B6%E5%8C%85%E5%BC%80%E5%8F%91%E8%80%85%E7%BB%B4%E6%8A%A4%E5%B7%A5%E5%85%B7%E8%AE%BE%E8%AE%A1)
 
 ## 人员 / People
 
 ### 负责人 / Leaders
+
 - [Pluto](https://github.com/setarcos): 项目负责人，北京大学学生 Linux 俱乐部指导教师
 - [wszqkzqk](https://github.com/wszqkzqk): 社区负责人，北京大学学生 Linux 俱乐部 AP
 
@@ -43,6 +44,8 @@ Welcome to the Loong Arch Linux wiki!/ 欢迎来到 Loong Arch Linux 百科
   * 可以设置`Filter Fails`过滤构建失败的软件包及其构建出错的阶段
 * [loongshot仓库的compare86.py脚本](https://github.com/lcpu-club/loongshot)：位于仓库的`scripts/compare86.py`，用于对比x86上游与我们的移植的版本
   * 可以使用`compare86.py -SB`获取我们的移植中的叶子（leaf）包，即依赖关系已经满足但仓库中尚未存在的包，并尝试修复
+
+如果遇到有关项目的问题，也可以向大语言模型询问这个项目: [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lcpu-club/loongarch-packages)
 
 ## 项目地址 / Repository
 https://github.com/lcpu-club/loongarch-packages
