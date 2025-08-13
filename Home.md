@@ -60,9 +60,10 @@ https://github.com/lcpu-club/loongarch-packages
     - [北京大学学生 Linux 俱乐部](https://loongarchlinux.lcpu.dev/loongarch/archlinux/)
     - [北京大学开源镜像站](https://mirrors.pku.edu.cn/loongarch-lcpu/archlinux/)
 
-## 移植进程 / Porting Progress
+## 移植状态 / Porting Status
 
-* [Package Status](https://loongarchlinux.lcpu.dev/new.html)
+* [Package Status](https://loongarchlinux.lcpu.dev/status)
+* [Comparison of coverage with other ports](https://archriscv.felixc.at/.status/compare.html)
 
 ### 常见状态 / Common Status
 
