@@ -65,9 +65,9 @@ https://github.com/lcpu-club/loongarch-packages
 * [Package Status](https://loongarchlinux.lcpu.dev/status)
 * [Comparison of coverage with other ports](https://archriscv.felixc.at/.status/compare.html)
 
-### 常见状态 / Common Status
+### 索引页 / Index Page
 
-* [Arch Linux for LoongArch64](https://loongarchlinux.lcpu.dev/)
+* [Arch Linux for Loong64](https://loongarchlinux.lcpu.dev/)
 
 ## 授权协议
 
