@@ -20,7 +20,7 @@ Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64
 
 ### 支持人员 / Support Staffs
 
-- [YHStar](https://github.com/YHStar): Loong Arch Linux Staff，ISO 维护者，北京大学学生 Linux 俱乐部 AP
+- [YHStar](https://github.com/YHStar): Support Staff，ISO 维护者，北京大学学生 Linux 俱乐部 AP
 
 ### 贡献者 / Contributors
 
