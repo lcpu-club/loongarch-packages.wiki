@@ -70,6 +70,12 @@ https://github.com/lcpu-club/loongarch-packages
 
 * [Arch Linux for Loong64](https://loongarchlinux.lcpu.dev/)
 
+## 讨论与反馈
+
+* [Issues](https://github.com/lcpu-club/loongarch-packages/issues)
+* [Discussions](https://github.com/lcpu-club/loongarch-packages/discussions)
+* [论坛/BBS](https://www.loongbbs.cn/t/arch-linux)
+
 ## 授权协议
 
 如无特殊说明，本 Wiki 中的文档均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) 协议发布。
