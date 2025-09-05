@@ -762,6 +762,143 @@ git remote set-url origin <upstream-repo-url>
 
 然后就可以在这个非bare仓库中进行修改、测试、应用Patch了。
 
+## 大规模重构建中升级的包因为soname被某依赖锁定版本，导致安装老版本包使得重构建无效怎么办？
+
+在大规模重构建中，由于依赖关系复杂，可能会存在我们的local repo中有更新的包，但是由于某个依赖锁定了版本，导致重构建的时候安装了老版本的包（或者中途降级为老版本的包），导致重构建无效。这一问题本质上是构建顺序不合理导致的。如果我们遇到了这样的问题，可以利用Arch Linux的`pactree`等工具方便地**排查到底是哪个依赖锁定了版本**。
+
+`pactree`是Arch Linux的一个命令行工具，可以用来查看软件包的依赖关系树。我们可以使用以下命令来查看某个软件包的依赖关系：
+
+```bash
+pactree -s <package-name>
+```
+
+锁定了soname版本的依赖在`pactree`的输出中会呈现出一定的特征。一般情况下，如果没有在依赖中显式指定soname，那么`pactree`的输出中会显示为：
+
+```log
+├─xz
+├─zlib
+├─zstd
+```
+
+如果在依赖中显式指定了soname，那么`pactree`的输出中则类似：
+
+```log
+├─xz provides liblzma.so=5-64
+├─zlib provides libz.so=1-64
+├─zstd provides libzstd.so=1-64
+```
+
+我们只需要用`grep`找出这样的特征即可。
+
+### 安装`depends`时即锁定了旧的依赖
+
+对于这种情况，一般体现为构建过程中直接安装了老版本的依赖包。我们可以使用`pactree`来查看我们待构建的这个包的依赖关系树，找出锁定了旧版本的依赖包：
+
+```bash
+pactree -s <package-name>
+```
+
+在其中找到`<soname发生变化的依赖> provides <soname>=<old-version>`的行，表示这个依赖包锁定了旧版本的依赖，向上一级即为导致版本锁定的依赖包。
+
+例如，如果我们需要对`libxml2`升级进行重构建，并且在构建`cmake`的时候发现了版本锁定，需要排查其依赖关系，运行：
+
+```bash
+pactree -s cmake
+```
+
+输出如下：
+
+```log
+cmake
+├─ ……（省略）
+├─libarchive
+│ ├─ ……（省略）
+│ ├─libxml2 provides libxml2.so=16-64
+│ ├─ ……（省略）
+```
+
+找到`libxml2 provides ……`这一行，并向上追溯一个层级，发现是`libarchive`锁定了旧版本的依赖。这表明我们蓄意先将`libarchive`来针对新版本的`libxml2`进行重构建，然后才能重构建`cmake`。
+
+### 安装`makedepends`/`checkdepends`时锁定了旧的依赖
+
+对于这种情况，可能体现为构建过程中先安装了新版本的依赖包，然后在安装`makedepends`/`checkdepends`的时候又降级为了老版本。这种情况我们需要对`makedepends`/`checkdepends`进行排查，找出锁定了旧版本的依赖包。首先在Bash（或者其他兼容POSIX的Shell，**不能用Fish**）中从`PKGBUILD`导出`makedepends`/`checkdepends`数组，并遍历初筛造成影响的直接依赖：
+
+```
+makedepends=$(source PKGBUILD && echo "${makedepends[@]}")
+checkdepends=$(source PKGBUILD && echo "${checkdepends[@]}")
+
+for dep in $makedepends; do
+    if pactree -s $dep | grep -q "<soname发生变化的依赖> provides"; then
+        echo "$dep"
+    fi
+done
+
+for dep in $checkdepends; do
+    if pactree -s $dep | grep -q "<soname发生变化的依赖> provides"; then
+        echo "$dep"
+    fi
+done
+```
+
+这样即得到了造成版本锁定的直接依赖包，接下来，按照[**安装depends时即锁定了旧的依赖**的方法](#安装depends时即锁定了旧的依赖)来排查这些依赖包的依赖关系树，找出应该首先重构建的包。
+
+## `check()`阶段实在无法通过怎么办？
+
+一般来说：
+
+* 如果打包过程在`check()`阶段无法通过，应该尽可能**向上游反馈**，并**尽量修复**问题
+* 如果无法做到（比如上游尚未接受LoongArch的支持，或者失败原因复杂，牵涉很多依赖体系），优先**禁用已知的、影响有限的极个别的**失败的测试用例，以保证`check()`阶段可以通过
+* 如果不支持单独禁用测试用例，则优先**在运行的测试命令后面**加上`|| echo "Watch out for failed tests!"`，使得`check()`阶段不会因为测试失败而导致整个打包过程失败，同时也保证了测试失败的**日志可以查看**。例如：
+  ```bash
+  check() {
+    cd "$pkgname-$pkgver"
+ 
+    meson test -C build --print-errorlogs || echo "Watch out for failed tests!"
+  }
+  ```
+* 如果是测试阶段会卡死或者内存泄漏，根本无法运行`check()`函数，可以在`PKGBUILD`最后加上：
+  ```bash
+  check() {
+    echo "Skipping check() phase due to……"
+  }
+  ```
+  这样可以覆盖原`check()`函数以便跳过`check()`阶段，并且输出了跳过`check()`阶段的详细原因，方便其他开发者了解。
+
+## GO语言程序构建中遇到无信息的失败怎么办？
+
+有时候GO程序在构建的时候会无信息地失败（尤其是构建依赖链的时候），找不到排查的线索。此时我们可以关注构建命令，看看`go build`命令是不是传递了`-v`参数，如果存在，可以尝试去掉`-v`参数再进行构建，此时一般会输出具体的失败位置，例如在`vehicle-command`这个软件包的`PKGBUILD`中，将`go build -v -o build -ldflags "-compressdwarf=false -linkmode external" ./...`中的`-v`去掉：
+
+```log
+# github.com/cronokirby/saferith                                                          
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:11:6: missing function body
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:12:6: missing function body  
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:13:6: missing function body
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:14:6: missing function body
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:15:6: missing function body 
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:16:6: missing function body
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:17:6: missing function body
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:18:6: missing function body                                                                                           
+../pkg/mod/github.com/cronokirby/saferith@v0.33.0/arith_decl.go:19:6: missing function body                                                                                           
+```
+
+这里就可以看到具体的错误信息了。错误发生在`github.com/cronokirby/saferith`这个依赖中。这很可能是依赖版本过低，尚未支持loong64平台。
+
+我们可以查看该仓库，检索对loong64支持的情况。如果存在**支持**的**版本**或者**提交**，则可以在`PKGBUILD`的`go build`命令前插入升级依赖的命令，例如修改到特定提交：
+
+```bash
+go mod edit -replace=github.com/cronokirby/saferith=github.com/cronokirby/saferith@1f11f94ce4880e030f853dcdd85d7f115626f00b
+go mod tidy
+```
+
+或者修改到特定版本：
+
+```bash
+go mod edit -replace=github.com/creack/goselect=github.com/creack/goselect@v0.1.3
+go mod tidy
+```
+
+当然，如果上游并没有支持loong64的版本或者提交，则可以自行fork并修复，再向上游提交PR。如果上游暂时没有合并，则同样可以在`PKGBUILD`中通过`go mod edit -replace=...`来使用我们自己的fork。
+
 # 更多阅读材料
 
 * [龙芯的Arch Linux移植工作流程 by wszqkzqk](https://wszqkzqk.github.io/2024/08/22/loongarchlinux-port-tips/)
