@@ -15,12 +15,12 @@ Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64
 
 ### 负责人 / Leaders
 
-- [Pluto](https://github.com/setarcos): 项目负责人，北京大学学生 Linux 俱乐部指导教师
-- [wszqkzqk](https://github.com/wszqkzqk): 社区负责人，北京大学学生 Linux 俱乐部 AP
+- [Pluto](https://github.com/setarcos): 项目负责人 / Project Leader
+- [wszqkzqk](https://github.com/wszqkzqk): 社区负责人 / Community Leader
 
 ### 支持人员 / Support Staffs
 
-- [YHStar](https://github.com/YHStar): Support Staff，ISO 维护者，北京大学学生 Linux 俱乐部 AP
+- [YHStar](https://github.com/YHStar): 支持人员，ISO 维护者 / Support Staff, ISO Maintainer
 
 ### 贡献者 / Contributors
 
