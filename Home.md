@@ -58,11 +58,11 @@ https://github.com/lcpu-club/loongarch-packages
 ## 镜像站 / Mirrors
 
 - 中国 / China
-    - [北京大学学生 Linux 俱乐部](https://loongarchlinux.lcpu.dev/loongarch/archlinux/)
     - [武昌首义学院镜像站](https://mirrors.wsyu.edu.cn/loongarch/archlinux/)
     - [北京大学开源镜像站](https://mirrors.pku.edu.cn/loongarch-lcpu/archlinux/)
     - [NJU Mirror](https://mirrors.nju.edu.cn/loongarch/archlinux/)
     - [ISCAS 开源镜像站](https://mirror.iscas.ac.cn/loongarch/archlinux/)
+    - [北京大学学生 Linux 俱乐部](https://loongarchlinux.lcpu.dev/loongarch/archlinux/)
 
 ## 移植状态 / Porting Status
 
