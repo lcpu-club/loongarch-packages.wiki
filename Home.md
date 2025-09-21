@@ -15,7 +15,7 @@ Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64
 
 ### 负责人 / Leaders
 
-- [Pluto](https://github.com/setarcos): 项目负责人，指导教师 / Project Leader, Instructor
+- [Pluto](https://github.com/setarcos): 指导教师，项目负责人 / Instructor, Project Leader
 - [wszqkzqk](https://github.com/wszqkzqk): 社区负责人 / Community Leader
 
 ### 支持人员 / Support Staffs
