@@ -115,7 +115,6 @@ paru -S devtools-loong64
 get-loong64-pkg erofs-utils
 ```
 
-
 ### 软件包PGP签名的导入与验证
 
 许多软件包在PKGBUILD中会指明需要验证PGP签名，如果在构建时没有导入相应的PGP密钥，会导致构建失败。目前有以下几种解决方案：
@@ -136,6 +135,12 @@ get-loong64-pkg erofs-utils
 
 ```bash
 cd erofs-utils
+```
+
+为了明确软件包的构建者信息，方便追踪问题，我们建议**在构建前设置环境变量**`PACKAGER`，例如：
+
+```bash
+export PACKAGER="Your Name <you@example.com>"
 ```
 
 一般来说，软件包的构建命令是`extra-loong64-build`。由于原软件包`PKGBUILD`是针对x86_64的，其`arch`数组并不包含`loong64`，未经修改并不能够直接用无参数的`extra-loong64-build`构建。虽然说修改`arch`数组也可以算是需要针对`PKGBUILD`的patch，但是我们默认在我们的移植中，所有`arch`字段不为`any`的软件包的`arch`字段都应该包含`loong64`，因此对`arch`的修改**不应当**出现在维护的patch中。
