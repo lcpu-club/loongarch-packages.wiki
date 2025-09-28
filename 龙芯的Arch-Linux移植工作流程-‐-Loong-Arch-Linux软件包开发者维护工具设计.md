@@ -137,7 +137,7 @@ get-loong64-pkg erofs-utils
 cd erofs-utils
 ```
 
-为了明确软件包的构建者信息，方便追踪问题，我们建议**在构建前设置环境变量**`PACKAGER`，例如：
+为了明确软件包的构建者信息，方便追踪问题，建议**在构建前设置环境变量**`PACKAGER`，明确构建者身份，例如：
 
 ```bash
 export PACKAGER="Your Name <you@example.com>"
