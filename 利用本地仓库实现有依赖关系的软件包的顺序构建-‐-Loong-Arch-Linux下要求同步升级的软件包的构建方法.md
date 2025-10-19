@@ -74,7 +74,7 @@ exit $val
 chmod +x add-to-local
 ```
 
-这样，只需要执行`add-to-local /srv/local-repo/local-repo.db.tar.gz /path/to/package1.pkg.tar.zst /path/to/package2.pkg.tar.zst ...`即可。
+这样，只需要执行`add-to-local /srv/local-repo/local-repo.db.tar.gz /path/to/package1/*.pkg.tar.zst /path/to/package2/*.pkg.tar.zst ...`即可，通配符将保证所有相关的软件包都被添加到本地仓库中。
 
 # 在构建中启用本地仓库
 
