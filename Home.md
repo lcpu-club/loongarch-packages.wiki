@@ -37,7 +37,7 @@ Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64
 
 * [参与移植工作的注意事项、工作指引及FAQ](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%8F%82%E4%B8%8E%E7%A7%BB%E6%A4%8D%E5%B7%A5%E4%BD%9C%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E3%80%81%E5%B7%A5%E4%BD%9C%E6%8C%87%E5%BC%95%E5%8F%8AFAQ)
 * [利用本地仓库实现有依赖关系的软件包的顺序构建 ‐ Arch Linux for Loong64下要求同步升级的软件包的构建方法](https://github.com/lcpu-club/loongarch-packages/wiki/%E5%88%A9%E7%94%A8%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93%E5%AE%9E%E7%8E%B0%E6%9C%89%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E9%A1%BA%E5%BA%8F%E6%9E%84%E5%BB%BA-%E2%80%90-Loong-Arch-Linux%E4%B8%8B%E8%A6%81%E6%B1%82%E5%90%8C%E6%AD%A5%E5%8D%87%E7%BA%A7%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%8C%85%E7%9A%84%E6%9E%84%E5%BB%BA%E6%96%B9%E6%B3%95)
-* [软件自举构建(Bootstrap)基础指引](https://github.com/lcpu-club/loongarch-packages/wiki/%E9%9D%A2%E5%90%91%E6%96%B0%E4%BA%BA%E7%9A%84Bootstrap%E6%9E%84%E5%BB%BA%E5%9F%BA%E7%A1%80%E6%8C%87%E5%BC%95)
+* [软件自举构建(Bootstrap)基础指引](https://github.com/lcpu-club/loongarch-packages/wiki/%E8%BD%AF%E4%BB%B6%E8%87%AA%E4%B8%BE%E6%9E%84%E5%BB%BA(Bootstrap)%E5%9F%BA%E7%A1%80%E6%8C%87%E5%BC%95)
 
 如果已经对项目**有一定的了解**，但是**不知道从什么任务着手**，可以查看：
 
