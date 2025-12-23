@@ -1,10 +1,8 @@
 Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64 百科
 
-<div align="center">
-
-<img src="https://github.com/user-attachments/assets/0cd5242b-b864-4772-8305-e0d2e062bc75" width="256px" alt="Logo">
-
-</div>
+|<img height="256px" alt="Arch Linux for Loong64" src="https://github.com/user-attachments/assets/930df8b8-8229-4045-87bf-9fef42be34b2" />|<img src="https://github.com/user-attachments/assets/0cd5242b-b864-4772-8305-e0d2e062bc75" width="256px" alt="Logo"> |
+|:---:|:---:|
+|Arch Linux for Loong64|北京大学学生 Linux 俱乐部龙架构生态维护团队|
 
 * 本项目除“Arch Linux for Loong64”外，也使用“Loong Arch Linux”这一名称
 * 向大语言模型询问这个项目: [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/lcpu-club/loongarch-packages)
