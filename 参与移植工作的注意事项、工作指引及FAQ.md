@@ -164,7 +164,7 @@ qemu-system-loongarch64 \
     -m 6G \
     -cpu la464-loongarch-cpu \
     -machine virt \
-    -smp 16 \
+    -smp $(nproc) \
     -bios ./QEMU_EFI.fd \
     -serial stdio \
     -device virtio-gpu-pci \
@@ -179,15 +179,21 @@ qemu-system-loongarch64 \
 其中：
 
 * `-m 6G`：分配6 GB内存
-* `-smp 16`：使用16个CPU核心
+* `-smp $(nproc)`：使用所有可用的CPU核心
 * `-bios ./QEMU_EFI.fd`：指定QEMU使用的EFI固件
   * 该固件可以在本项目的`edk2-loongarch64`软件包中获取
   * 在镜像站中下载该软件包，解压后可以在解压后目录下的`usr/share/edk2/loongarch64/QEMU_EFI.fd`找到
+  * 如果不想在镜像站中手动寻找或者手动拉取，可以通过这条命令**一键下载**`edk2-loongarch64`软件包：
+    ```bash
+    wget "https://loongarchlinux.lcpu.dev/loongarch/archlinux/extra/os/loong64/$(curl -s https://loongarchlinux.lcpu.dev/loongarch/archlinux/extra/os/loong64/ | grep -o 'href="edk2-loongarch64[^"]*\.pkg\.tar\.zst"' | sed 's/.*href=\"//; s/\"$//')"
+    ```
   * 此外，由于`edk2-loongarch64`是`any`包，也可以直接在非`loong64`架构的机器上安装该软件包
 * `-hda <path-to-your-image>`：指定虚拟机使用的qcow2镜像
 * `-virtfs local,path=<path-to-your-sharing-directory>,mount_tag=host0,security_model=passthrough,id=host0`：将宿主机的目录目录共享给虚拟机
 
 如果不需要启动GUI，**只在终端中操作**,可以去掉`-serial stdio`,并**加入`-nographic`参数**。
+
+如果在启动早期（例如加载了initramfs后）即发生内核panic，日志难以查看，可以在内核参数中加入`console=ttyS0`来将日志输出到串口，随后可以在启动QEMU的终端中查看日志。例如，如果使用的是GRUB引导，可以在GRUB的启动项中按`e`键编辑内核参数，找到`linux`开头这行，在末尾添加`console=ttyS0`，然后按`Ctrl+X`启动即可。
 
 对于需要传递给虚拟机的软件包，可以复制或者`bind mount`到共享目录下，供虚拟机使用。
 
@@ -349,6 +355,26 @@ PR参考示例：[GitHub Google/libultrahdr PR#303](https://github.com/google/li
   * 派生自`master`分支（派生前先同步`master`分支）
   * 命令示例：`git checkout -b <package-name>`
   * 开发分支仅用于对应包的补丁提交，不用于同步
+
+为了方便，可以将原仓库的地址添加为`upstream`远程：
+
+```bash
+git remote add upstream https://github.com/lcpu-club/loongarch-packages.git
+```
+
+主分支（`master`）只用于同步上游的`loongarch-packages`的`master`分支：
+
+```bash
+git checkout master
+git pull upstream master --rebase
+```
+
+然后为要修复的包**单独建立**以包名命名的分支：
+
+```bash
+git checkout -b <package-name>
+# 进行后续的提交
+```
 
 # 有关LoongArch64的编译器预定义宏
 
@@ -898,6 +924,28 @@ go mod tidy
 ```
 
 当然，如果上游并没有支持loong64的版本或者提交，则可以自行fork并修复，再向上游提交PR。如果上游暂时没有合并，则同样可以在`PKGBUILD`中通过`go mod edit -replace=...`来使用我们自己的fork。
+
+## 为什么会有看起来架构无关的依赖/版本不兼容错误？上游为什么没有这一问题？
+
+有时候我们会遇到一些看起来架构无关的软件包在构建时出现依赖错误，而上游并没有这一问题。这种情况一般是我们的实际构建顺序与上游不同导致的：例如上游可能使用了更低版本的依赖来构建，随后将软件包一直放在testing仓库中，等软件包进入core/extra仓库后，依赖版本已经升级了，导致我们在构建时遇到了版本不兼容的问题。
+
+这一问题可以下载Arch Linux官方的软件包文件来确认，在镜像站中下载对应的软件包文件后，解压：
+
+```bash
+mkdir temp
+cd temp
+bsdtar -xvf ../<package-file>.pkg.tar.zst
+```
+
+然后查看其中的`.BUILDINFO`文件，在以`installed =`开头的行中可以看到上游使用的依赖版本，例如：
+
+```log
+installed = python 3.13.7-1-x86_64
+```
+
+如果出错的内容恰好与功能版本不同的依赖有关，则基本可以确定是该依赖升级导致的问题。
+
+这种问题可以优先**向Arch Linux上游反馈**，在**确认x86_64环境当前同样存在该问题**后，提交issue，告知该软件包在新版本的依赖下无法构建，让Arch Linux上游进行修复。（此时一般不需要提及移植架构）如果上游没有及时修复且暂缓升级不影响功能，也可以暂缓构建。如果必须要构建，可以尝试在`local-repo`环境中集成该依赖升级前的环境，保证各个向关联的包版本匹配，然后再进行构建。
 
 # 更多阅读材料
 
