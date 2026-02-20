@@ -115,6 +115,7 @@ paru -S devtools-loong64
 get-loong64-pkg erofs-utils
 ```
 
+
 ### 软件包PGP签名的导入与验证
 
 许多软件包在PKGBUILD中会指明需要验证PGP签名，如果在构建时没有导入相应的PGP密钥，会导致构建失败。目前有以下几种解决方案：
@@ -168,6 +169,12 @@ extra-loong64-build -- -- -A
 
 ```bash
 script -c "time extra-loong64-build -- -- -A" build-log-all.log
+```
+
+需要注意的是，如果上游已经对`loong64`架构进行了处理，则**不应该**使用`-A`参数，否则可能会打乱一些制定好的判断机制。所以，**现在更推荐使用以下命令**，自动根据`arch=`数组中是否包含`loong64`来决定是否添加`-A`参数：
+
+```bash
+script -c 'time extra-loong64-build $(bash -c "source PKGBUILD; [[ \" \${arch[*]} \" =~ \" loong64 \" ]] || echo -- -- -A")' build-log-all.log
 ```
 
 #### 首次构建可能问题
@@ -230,7 +237,7 @@ export-loong64-patches
 
 # 软件包的手动上传
 
-参见[龙芯Arch Linux移植技巧 #软件包的手动上传](https://wszqkzqk.github.io/2024/08/22/loongarchlinux-port-tips/#软件包的手动上传)一节
+参见[龙芯Arch Linux移植技巧 #软件包的上传](https://wszqkzqk.github.io/2024/08/22/loongarchlinux-port-tips/#软件包的上传)一节
 
 # 更多阅读材料
 
