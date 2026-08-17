@@ -24,7 +24,7 @@ Welcome to the Arch Linux for Loong64 wiki!/ 欢迎来到 Arch Linux for Loong64
 
 ### 支持人员 / Support Staffs
 
-- [YHStar](https://github.com/YHStar): 支持人员，ISO 维护者 / Support Staff, ISO Maintainer
+- [HenryYan](https://github.com/starsaway): 支持人员，ISO 维护者 / Support Staff, ISO Maintainer
 
 ### 贡献者 / Contributors
 
